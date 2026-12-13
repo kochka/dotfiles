@@ -1,0 +1,106 @@
+# Scope `system`: one copy for every account of the machine, root included.
+# Configs in /etc/dotfiles, tools in /usr/local/share/mise, their versions in
+# /etc/mise/conf.d. Needs sudo.
+
+# bash-completion: completion of commands' options (git, systemctl…).
+[bootstrap.packages]
+"pacman:bash-completion" = "latest"
+"apt:bash-completion" = "latest"
+
+[bootstrap.directories."/etc/dotfiles"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.directories."/etc/dotfiles/eza"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.directories."/etc/dotfiles/btop"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.directories."/etc/dotfiles/btop/themes"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.directories."/etc/mise"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.directories."/etc/mise/conf.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/dotfiles/bashrc.sh"]
+source = "share/bashrc.sh"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/dotfiles/starship.toml"]
+source = "share/starship.toml"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/dotfiles/procs.toml"]
+source = "share/procs.toml"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/dotfiles/gitconfig"]
+source = "share/gitconfig"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/dotfiles/eza/theme.yml"]
+source = "share/eza/theme.yml"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/dotfiles/btop/btop.conf"]
+source = "share/btop/btop.conf"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/dotfiles/btop/themes/monokai.theme"]
+source = "share/btop/themes/monokai.theme"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/mise/conf.d/dotfiles.toml"]
+source = "share/mise/config.toml"
+owner = "root"
+group = "root"
+mode = "0644"
+
+# Both distributions read /etc/bash.bashrc in every interactive bash.
+[bootstrap.files."/etc/bash.bashrc"]
+id = "dotfiles"
+block = '[ -r /etc/dotfiles/bashrc.sh ] && . /etc/dotfiles/bashrc.sh'
+
+[bootstrap.files."/etc/gitconfig"]
+id = "dotfiles"
+block = """
+[include]
+\tpath = /etc/dotfiles/gitconfig"""
+
+# mise's tools step installs per account; do the system-wide install first.
+[bootstrap.hooks.pre-tools]
+run = ["scripts/install-tools --system share"]
+
+# One mise per machine: when scripts/install-tools copied yours to
+# /usr/local/bin in this run, and only then, remove yours.
+[bootstrap.hooks.final]
+run = ['if [ -e ~/.cache/dotfiles-mise-moved ]; then rm -f ~/.local/bin/mise ~/.cache/dotfiles-mise-moved; fi']

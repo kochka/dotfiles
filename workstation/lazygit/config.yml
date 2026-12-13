@@ -1,0 +1,41 @@
+# lazygit aux couleurs du thème Zed « Monokai-og »
+# Doc : https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md
+
+gui:
+  nerdFontsVersion: "3"          # icônes de fichiers (JetBrainsMono Nerd Font)
+  theme:
+    activeBorderColor:
+      - "#a6e22e"                # vert : panneau actif
+      - bold
+    inactiveBorderColor:
+      - "#75715e"                # gris
+    searchingActiveBorderColor:
+      - "#66d9ef"
+      - bold
+    optionsTextColor:
+      - "#66d9ef"
+    selectedLineBgColor:
+      - "#3e3d32"                # surbrillance de ligne Monokai
+    inactiveViewSelectedLineBgColor:
+      - "#3e3d32"
+    cherryPickedCommitFgColor:
+      - "#272822"
+    cherryPickedCommitBgColor:
+      - "#ae81ff"
+    markedBaseCommitFgColor:
+      - "#272822"
+    markedBaseCommitBgColor:
+      - "#e6db74"
+    unstagedChangesColor:
+      - "#f92672"
+    defaultFgColor:
+      - "#f8f8f2"
+
+git:
+  # Diffs rendus par delta (même config Monokai que dans le terminal) ;
+  # touche | pour basculer vers le diff brut de git.
+  diffRenderers:
+    # côte à côte quand le panneau est assez large
+    - command: delta --paging=never {{if gt .width 160}}--side-by-side{{end}}
+    - type: rawGit
+      name: git

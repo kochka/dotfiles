@@ -1,0 +1,6 @@
+# Tools of the workstation profile, on top of share/mise/config.toml. Deployed to
+# ~/.config/mise/conf.d/dotfiles-workstation.toml, installed for the account.
+
+[tools]
+lazygit = "0.67.0"
+tree-sitter = "0.27.2"   # nvim-treesitter compiles its parsers with it

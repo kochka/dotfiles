@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# `bootstrap` task of the `workstation` profile, run last by `mise bootstrap`:
+# neovim plugins at the versions of lazy-lock.json, and tree-sitter parsers.
+# Safe to repeat.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+repo=$PWD
+mise=$(command -v mise || echo "$HOME/.local/bin/mise")
+nvim() { "$mise" -C "$HOME" exec -- nvim --headless "$@" >/dev/null 2>&1; }
+
+# The first start installs lazy.nvim and the missing plugins at their latest
+# commit and rewrites the lock file, so put the repo's back before restoring.
+nvim +qa || true
+cp "$repo/workstation/nvim/lazy-lock.json" ~/.config/nvim/lazy-lock.json
+nvim "+Lazy! restore" +qa ||
+  echo "warning: neovim plugin restore failed; run :Lazy restore" >&2
+# Parsers compiled now rather than at the first start.
+nvim "+lua require('nvim-treesitter').install(LazyVim.opts('nvim-treesitter').ensure_installed):wait(300000)" +qa ||
+  echo "warning: tree-sitter parsers not installed; run :TSUpdate" >&2

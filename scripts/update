@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Everything of the machine you are on, in one go (`mise run update`):
+#   1. the system's packages (paru with the AUR, else pacman, else apt), then
+#      mise itself;
+#   2. the repo's pinned tools, moved to their latest versions and applied
+#      here. The bump is left uncommitted: try it, then commit and apply elsewhere;
+#   3. the machine's own mise tools (node, ruby… of ~/.config/mise).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if command -v paru >/dev/null; then
+  paru -Syu
+elif command -v pacman >/dev/null; then
+  sudo pacman -Syu
+elif command -v apt-get >/dev/null; then
+  sudo apt-get update && sudo apt-get full-upgrade
+fi
+
+# mise itself, when it is the official build (mise.run). A packaged one has
+# self-update disabled: the package manager updated it above.
+mise_bin=$(command -v mise)
+if ! grep -q 'self-update disabled' <<<"$(mise self-update --help 2>&1)"; then
+  if [[ -w $mise_bin ]]; then
+    mise self-update --yes
+  else
+    sudo -H "$mise_bin" self-update --yes --no-plugins # /usr/local/bin
+  fi
+fi
+
+mise run tools:bump
+mise run apply
+mise -C "$HOME" upgrade
+
+if [[ -n $(git status --porcelain share/mise workstation/mise) ]]; then
+  echo
+  echo "Tool versions changed: commit them once you are happy, then apply elsewhere."
+  git status --short share/mise workstation/mise
+fi

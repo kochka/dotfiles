@@ -1,0 +1,22 @@
+# Scope `user`: your account only, everything in your home, no sudo. Fit for
+# a machine that is not yours: it adds files and two marked blocks, replaces
+# nothing, and uses the mise already there.
+# Copies, not symlinks: on a remote target the source directory is temporary.
+
+[dotfiles]
+"~/.config/dotfiles/bashrc.sh" = { source = "share/bashrc.sh", mode = "copy" }
+"~/.config/dotfiles/starship.toml" = { source = "share/starship.toml", mode = "copy" }
+"~/.config/dotfiles/procs.toml" = { source = "share/procs.toml", mode = "copy" }
+"~/.config/dotfiles/gitconfig" = { source = "share/gitconfig", mode = "copy" }
+"~/.config/dotfiles/eza/theme.yml" = { source = "share/eza/theme.yml", mode = "copy" }
+"~/.config/dotfiles/btop/btop.conf" = { source = "share/btop/btop.conf", mode = "copy" }
+"~/.config/dotfiles/btop/themes/monokai.theme" = { source = "share/btop/themes/monokai.theme", mode = "copy" }
+"~/.config/mise/conf.d/dotfiles.toml" = { source = "share/mise/config.toml", mode = "copy" }
+"~/.bashrc/dotfiles" = { block = '[ -r ~/.config/dotfiles/bashrc.sh ] && . ~/.config/dotfiles/bashrc.sh' }
+"~/.config/git/config/dotfiles" = { block = """
+[include]
+\tpath = ~/.config/dotfiles/gitconfig""" }
+
+# From the lockfile, before mise's own tools step.
+[bootstrap.hooks.pre-tools]
+run = ["scripts/install-tools share"]

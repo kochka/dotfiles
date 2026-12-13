@@ -1,0 +1,40 @@
+# git through delta, Monokai. Included from /etc/gitconfig (system scope) or
+# ~/.config/git/config (user scope): the account's own git config stays its
+# own, and wins.
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[merge]
+	conflictStyle = zdiff3
+[delta]
+	navigate = true
+	line-numbers = true
+	syntax-theme = Monokai Extended Origin
+	file-style = "bold \"#66d9ef\""
+	file-decoration-style = "\"#75715e\" ul"
+	hunk-header-style = file line-number syntax
+	hunk-header-file-style = "#66d9ef"
+	hunk-header-line-number-style = "#ae81ff"
+	hunk-header-decoration-style = "\"#75715e\" box"
+	line-numbers-minus-style = "\"#f92672\""
+	line-numbers-plus-style = "\"#a6e22e\""
+	line-numbers-zero-style = "\"#75715e\""
+	line-numbers-left-style = "\"#49483e\""
+	line-numbers-right-style = "\"#49483e\""
+	minus-style = "syntax \"#4a1f2c\""
+	minus-emph-style = "syntax \"#7a2440\""
+	plus-style = "syntax \"#2f3b16\""
+	plus-emph-style = "syntax \"#4b6119\""
+	commit-decoration-style = "\"#e6db74\" box ul"
+	blame-palette = "#272822 #2e2f28 #35362e"
+	true-color = always
+	# delta's defaults for the rest are the terminal's own colours.
+	grep-file-style = "#66d9ef"
+	grep-line-number-style = "#ae81ff"
+	grep-match-word-style = bold "#272822" "#e6db74"
+	merge-conflict-ours-diff-header-style = "#e6db74" bold
+	merge-conflict-ours-diff-header-decoration-style = "#75715e" box
+	merge-conflict-theirs-diff-header-style = "#e6db74" bold
+	merge-conflict-theirs-diff-header-decoration-style = "#75715e" box
+	whitespace-error-style = "#f92672" reverse

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# `mise bootstrap remote`, for the remote:plan and remote:apply tasks:
+#   scripts/remote --dry-run myserver      a host of mise.local.toml
+#   scripts/remote --yes --all             every host of mise.local.toml
+#   scripts/remote --yes me@example.com    any SSH destination, no inventory
+# A user@host argument gets the `user` scope (nothing outside that home, no
+# sudo) unless --remote-env says otherwise: --remote-env system,workstation.
+#
+# A target without mise installs the official one in ~/.local/bin (kept: the
+# shell activates it; the system scope moves it to /usr/local/bin). Uploading
+# yours, mise's default, fails when it is a distribution package: Arch's
+# links against libraries Debian lacks.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+args=()
+adhoc=false
+env_given=false
+prev=
+for arg in "$@"; do
+  case $arg in
+    --remote-env | --remote-env=*) env_given=true ;;
+  esac
+  # user@host, unless it is the value of a flag (--host, an identity file…)
+  if [[ $arg == *@* && $arg != -* && ! $prev =~ ^(--host|-i|--identity-file|--source|--exclude)$ ]]; then
+    adhoc=true
+    args+=(--host)
+  fi
+  [[ $arg == --host ]] && adhoc=true
+  args+=("$arg")
+  prev=$arg
+done
+if $adhoc && ! $env_given; then
+  args+=(--remote-env user)
+fi
+
+# shellcheck disable=SC2016  # expanded on the target
+exec mise bootstrap remote --bootstrap-command '
+  export PATH="$HOME/.local/bin:$PATH"
+  command -v mise >/dev/null || curl -fsSL https://mise.run | sh' "${args[@]}"

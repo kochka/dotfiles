@@ -1,0 +1,6 @@
+# From git_name and git_email of the dotfiles repo's mise.local.toml.
+{% if vars.git_name and vars.git_email -%}
+[user]
+	name = {{ vars.git_name }}
+	email = {{ vars.git_email }}
+{% endif -%}

@@ -1,0 +1,22 @@
+# Command-line tools of every machine, from the dotfiles repo. Deployed as a
+# mise conf.d file: /etc/mise/conf.d (system scope, installed once in
+# /usr/local/share/mise for every account) or ~/.config/mise/conf.d (user
+# scope). Versions are pinned: bump them with `mise run tools:bump` in the
+# repo, never on the machines.
+
+[tools]
+"aqua:neovim/neovim" = "0.13.0"
+bat = "0.27.0"
+btop = "1.4.8"
+delta = "0.23.0"
+dust = "1.2.8"
+eza = "0.23.5"
+fd = "10.5.2"
+fzf = "0.75.0"
+glow = "3.1.0"
+jq = "1.8.2"
+"aqua:dalance/procs" = "0.14.12"
+ripgrep = "16.0.0"
+sd = "1.1.0"
+starship = "1.28.0"
+zoxide = "0.11.0"

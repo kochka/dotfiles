@@ -1,0 +1,149 @@
+# procs, Monokai-og colours (the Zed terminal theme). Read from
+# ~/.config/procs/config.toml for every account, root included.
+#
+# procs ne gère que les 16 couleurs ANSI ; Zed les affiche avec la palette Monokai-og :
+#   Red = rose #f92672   Green = vert #a6e22e   Yellow = jaune #e6db74
+#   Cyan/Blue = bleu #66d9ef   Magenta = violet #ae81ff
+#   White = texte #f8f8f2   BrightBlack = gris #75715e
+# Format "couleur thème sombre|couleur thème clair".
+
+[[columns]]
+kind = "Pid"
+style = "Magenta|Magenta"
+numeric_search = true
+nonnumeric_search = false
+align = "Left"
+
+[[columns]]
+kind = "User"
+style = "White|Black"
+numeric_search = false
+nonnumeric_search = true
+align = "Left"
+
+[[columns]]
+kind = "Separator"
+style = "BrightBlack|BrightBlack"
+numeric_search = false
+nonnumeric_search = false
+align = "Left"
+
+[[columns]]
+kind = "Tty"
+style = "BrightBlack|BrightBlack"
+numeric_search = false
+nonnumeric_search = false
+align = "Left"
+
+[[columns]]
+kind = "UsageCpu"
+style = "ByPercentage"
+numeric_search = false
+nonnumeric_search = false
+align = "Right"
+
+[[columns]]
+kind = "UsageMem"
+style = "ByPercentage"
+numeric_search = false
+nonnumeric_search = false
+align = "Right"
+
+[[columns]]
+kind = "CpuTime"
+style = "BrightBlack|BrightBlack"
+numeric_search = false
+nonnumeric_search = false
+align = "Left"
+
+[[columns]]
+kind = "MultiSlot"
+style = "ByUnit"
+numeric_search = false
+nonnumeric_search = false
+align = "Right"
+
+[[columns]]
+kind = "Separator"
+style = "BrightBlack|BrightBlack"
+numeric_search = false
+nonnumeric_search = false
+align = "Left"
+
+[[columns]]
+kind = "Command"
+style = "White|Black"
+numeric_search = false
+nonnumeric_search = true
+align = "Left"
+
+[style]
+header = "BrightWhite|Black"
+unit = "BrightBlack|BrightBlack"
+tree = "BrightBlack|BrightBlack"
+
+[style.by_percentage]
+color_000 = "BrightBlack|BrightBlack"
+color_025 = "Green|Green"
+color_050 = "Yellow|Yellow"
+color_075 = "Red|Red"
+color_100 = "Red|Red"
+
+[style.by_state]
+color_d = "Red|Red"
+color_r = "Green|Green"
+color_s = "BrightBlack|BrightBlack"
+color_t = "Cyan|Cyan"
+color_z = "Magenta|Magenta"
+color_x = "Magenta|Magenta"
+color_k = "Yellow|Yellow"
+color_w = "Yellow|Yellow"
+color_p = "Yellow|Yellow"
+
+[style.by_unit]
+color_k = "BrightBlack|BrightBlack"
+color_m = "White|Black"
+color_g = "Cyan|Cyan"
+color_t = "Red|Red"
+color_p = "Red|Red"
+color_x = "BrightBlack|BrightBlack"
+
+[search]
+numeric_search = "Exact"
+nonnumeric_search = "Partial"
+logic = "And"
+case = "Smart"
+
+[display]
+show_self = false
+show_self_parents = false
+show_thread = false
+show_thread_in_tree = true
+show_parent_in_tree = true
+show_children_in_tree = true
+show_header = true
+show_footer = false
+cut_to_terminal = true
+cut_to_pager = false
+cut_to_pipe = false
+color_mode = "Auto"
+separator = "│"
+ascending = "▲"
+descending = "▼"
+tree_symbols = ["│", "─", "┬", "├", "└"]
+abbr_sid = true
+theme = "Auto"
+show_kthreads = true
+
+[sort]
+column = 0
+order = "Ascending"
+
+[docker]
+path = "unix:///var/run/docker.sock"
+
+[pager]
+mode = "Auto"
+detect_width = false
+use_builtin = false
+

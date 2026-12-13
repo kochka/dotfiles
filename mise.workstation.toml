@@ -1,0 +1,39 @@
+# Profile `workstation`: a machine you develop on. On top of a scope, for
+# your account only: LazyVim, lazygit, git settings and identity.
+
+# Your git identity: set these in mise.local.toml.
+[vars]
+git_name = ""
+git_email = ""
+
+# LazyVim needs git and a C compiler (tree-sitter parsers); mason needs unzip.
+[bootstrap.packages]
+"pacman:git" = "latest"
+"pacman:gcc" = "latest"
+"pacman:unzip" = "latest"
+"apt:git" = "latest"
+"apt:gcc" = "latest"
+"apt:libc6-dev" = "latest"
+"apt:unzip" = "latest"
+
+[dotfiles]
+"~/.config/mise/conf.d/dotfiles-workstation.toml" = { source = "workstation/mise/config.toml", mode = "copy" }
+"~/.config/bash/workstation.sh" = { source = "workstation/bash.sh", mode = "copy" }
+"~/.config/git/workstation/config" = { source = "workstation/git/config", mode = "copy" }
+"~/.config/git/workstation/identity" = { source = "workstation/git/identity.tera", mode = "template" }
+"~/.config/git/config/workstation" = { block = """
+[include]
+\tpath = workstation/config""" }
+"~/.config/lazygit/config.yml" = { source = "workstation/lazygit/config.yml", mode = "copy" }
+# The repo wins: lazy.nvim rewrites lazy-lock.json, scripts/nvim-plugins restores it.
+"~/.config/nvim" = { source = "workstation/nvim", mode = "copy" }
+
+# From the lockfile, before mise's own tools step.
+[bootstrap.hooks.pre-tools]
+run = ["scripts/install-tools workstation"]
+
+# Runs last in `mise bootstrap`, once mise has installed the tools.
+[tasks.bootstrap]
+description = "Install the neovim plugins of lazy-lock.json"
+run = "scripts/nvim-plugins"
+hide = true

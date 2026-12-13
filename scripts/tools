@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Run a mise command against each of the repo's tool lists, as if it were the
+# only config: `scripts/tools outdated`, `scripts/tools upgrade --bump`,
+# `scripts/tools lock`.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+repo=$PWD
+for dir in share/mise workstation/mise; do
+  echo "== $dir"
+  MISE_CONFIG_DIR=$repo/$dir MISE_SYSTEM_CONFIG_DIR=$repo/.none \
+    MISE_CEILING_PATHS=$repo MISE_ENV='' mise -C "$dir" "$@"
+done

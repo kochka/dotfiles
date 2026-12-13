@@ -1,0 +1,3 @@
+# Copy to .miserc.toml (ignored by git): what `mise run apply` gives this
+# machine. One scope (`system` or `user`), then profiles.
+env = ["system", "workstation"]

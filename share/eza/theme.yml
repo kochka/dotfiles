@@ -1,0 +1,109 @@
+# eza colours, Monokai-og (the Zed terminal theme). Read from ~/.config/eza
+# for every account the dotfiles are applied to, root included.
+#
+# Palette :  rose #f92672   vert #a6e22e   jaune #e6db74   bleu #66d9ef
+#            violet #ae81ff orange #fd971f texte #f8f8f2   gris #75715e
+#            atténués : #8b434f #6b8b23 #8b8b47 #4d7d8b #7d5f8b #49483e
+
+colourful: true
+
+filekinds:
+  normal: { foreground: "#f8f8f2" }
+  directory: { foreground: "#66d9ef", is_bold: true }
+  symlink: { foreground: "#ae81ff" }
+  pipe: { foreground: "#75715e" }
+  block_device: { foreground: "#e6db74" }
+  char_device: { foreground: "#e6db74" }
+  socket: { foreground: "#75715e" }
+  special: { foreground: "#ae81ff" }
+  executable: { foreground: "#a6e22e", is_bold: true }
+  mount_point: { foreground: "#66d9ef", is_underline: true }
+
+perms:
+  user_read: { foreground: "#75715e" }
+  user_write: { foreground: "#75715e" }
+  user_execute_file: { foreground: "#75715e" }
+  user_execute_other: { foreground: "#75715e" }
+  group_read: { foreground: "#75715e" }
+  group_write: { foreground: "#75715e" }
+  group_execute: { foreground: "#75715e" }
+  other_read: { foreground: "#75715e" }
+  other_write: { foreground: "#fd971f" }   # écriture pour tous : à surveiller
+  other_execute: { foreground: "#75715e" }
+  special_user_file: { foreground: "#fd971f" }
+  special_other: { foreground: "#f92672" }
+  attribute: { foreground: "#75715e" }
+
+size:
+  major: { foreground: "#66d9ef" }
+  minor: { foreground: "#ae81ff" }
+  number_byte: { foreground: "#75715e" }
+  number_kilo: { foreground: "#f8f8f2" }
+  number_mega: { foreground: "#66d9ef" }
+  number_giga: { foreground: "#fd971f" }
+  number_huge: { foreground: "#f92672" }
+  unit_byte: { foreground: "#75715e" }
+  unit_kilo: { foreground: "#75715e" }
+  unit_mega: { foreground: "#4d7d8b" }
+  unit_giga: { foreground: "#fd971f" }
+  unit_huge: { foreground: "#f92672" }
+
+users:
+  user_you: { foreground: "#f8f8f2" }
+  user_root: { foreground: "#f92672" }
+  user_other: { foreground: "#f8f8f2" }
+  group_yours: { foreground: "#f8f8f2" }
+  group_root: { foreground: "#8b434f" }
+  group_other: { foreground: "#f8f8f2" }
+
+links:
+  normal: { foreground: "#66d9ef" }
+  multi_link_file: { foreground: "#fd971f" }
+
+git:
+  new: { foreground: "#a6e22e" }
+  modified: { foreground: "#e6db74" }
+  deleted: { foreground: "#f92672" }
+  renamed: { foreground: "#66d9ef" }
+  typechange: { foreground: "#ae81ff" }
+  ignored: { foreground: "#75715e" }
+  conflicted: { foreground: "#fd971f" }
+
+git_repo:
+  branch_main: { foreground: "#ae81ff" }
+  branch_other: { foreground: "#ae81ff" }
+  git_clean: { foreground: "#a6e22e" }
+  git_dirty: { foreground: "#e6db74" }
+
+security_context:
+  colon: { foreground: "#75715e" }
+  user: { foreground: "#e6db74" }
+  role: { foreground: "#66d9ef" }
+  typ: { foreground: "#ae81ff" }
+  range: { foreground: "#75715e" }
+
+file_type:
+  image: { foreground: "#ae81ff" }
+  video: { foreground: "#ae81ff" }
+  music: { foreground: "#66d9ef" }
+  lossless: { foreground: "#66d9ef" }
+  crypto: { foreground: "#f92672" }
+  document: { foreground: "#e6db74" }
+  compressed: { foreground: "#fd971f" }
+  temp: { foreground: "#75715e" }
+  compiled: { foreground: "#75715e" }
+  build: { foreground: "#f8f8f2", is_underline: true }   # Makefile, Gemfile, package.json…
+  source: { foreground: "#f8f8f2" }
+
+punctuation: { foreground: "#49483e" }
+date: { foreground: "#75715e" }
+inode: { foreground: "#75715e" }
+blocks: { foreground: "#75715e" }
+header: { foreground: "#f8f8f2", is_underline: true }
+octal: { foreground: "#ae81ff" }
+flags: { foreground: "#ae81ff" }
+
+symlink_path: { foreground: "#66d9ef" }
+control_char: { foreground: "#fd971f" }
+broken_symlink: { foreground: "#f92672" }
+broken_path_overlay: { foreground: "#f92672", is_underline: true }

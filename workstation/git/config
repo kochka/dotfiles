@@ -1,0 +1,11 @@
+# Workstation profile, included from ~/.config/git/config. Who you are comes
+# from the identity file next to this one, rendered at apply time from
+# git_name and git_email (mise.local.toml).
+[include]
+	path = identity
+[core]
+	editor = nvim
+[pull]
+	rebase = false
+[init]
+	defaultBranch = main

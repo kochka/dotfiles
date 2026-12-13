@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# pre-tools hook: install one of the repo's tool lists from its lockfile, so
+# every machine gets the same verified downloads. mise's own tools step then
+# finds the tools installed.
+#   scripts/install-tools share            for your account
+#   scripts/install-tools --system share   for every account, in
+#                                          /usr/local/share/mise
+# Safe to repeat. Run as you, not as root: mise calls sudo itself.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+repo=$PWD
+mise=$(command -v mise || echo "$HOME/.local/bin/mise")
+system=()
+if [[ $1 == --system ]]; then
+  system=(--system)
+  shift
+  # Other accounts need mise on their PATH: a mise in your home (mise.run)
+  # gets a system copy, unless the machine has a system-wide mise already.
+  if [[ $mise == "$HOME"/* && ! -e /usr/local/bin/mise && ! -e /usr/bin/mise ]]; then
+    sudo install -m 0755 "$mise" /usr/local/bin/mise
+    # The final hook of mise.system.toml then removes yours: one mise per
+    # machine. Only a mise this run copied is ever removed.
+    mkdir -p ~/.cache && touch ~/.cache/dotfiles-mise-moved
+  fi
+  # An empty data directory: a version you already have in your home would
+  # count as installed, and the other accounts would not get it.
+  MISE_DATA_DIR=$(mktemp -d)
+  export MISE_DATA_DIR
+  trap 'rm -rf "$MISE_DATA_DIR"' EXIT
+fi
+
+# The list (<dir>/mise/config.toml, with its mise.lock) as mise's only
+# config: installs these tools and not those of the machine's own configs.
+MISE_CONFIG_DIR=$repo/$1/mise MISE_SYSTEM_CONFIG_DIR=$repo/.none \
+  MISE_CEILING_PATHS=$repo MISE_ENV='' \
+  "$mise" -C "$1/mise" install --locked --yes --quiet "${system[@]}"

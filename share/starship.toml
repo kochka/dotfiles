@@ -1,0 +1,135 @@
+# Starship prompt, Monokai-og colours (same as the Zed theme). Used by every
+# account the dotfiles are applied to, root included: in red when root.
+# Module docs: https://starship.rs/config/
+#   ~/dev/cbk/meeting-engine   master ↑2 ✚1 ●3 …2 ≡1   3.4.9   22.22.0 ⏱ 12s ✘ 1
+#   ❯
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true     # ligne vide entre les commandes
+palette = "monokai"
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$ruby\
+$nodejs\
+$python\
+$rust\
+$golang\
+$cmd_duration\
+$status\
+$jobs\
+$line_break\
+$character"""
+
+[palettes.monokai]
+pink   = "#f92672"
+green  = "#a6e22e"
+yellow = "#e6db74"
+blue   = "#66d9ef"
+purple = "#ae81ff"
+grey   = "#75715e"
+orange = "#fd971f"
+
+# Affiché seulement en root ou en SSH
+[username]
+style_user = "grey"
+style_root = "bold pink"
+format = "[$user]($style) "
+
+[hostname]
+ssh_only = true
+style = "grey"
+format = "[@$hostname]($style) "
+
+[directory]
+style = "bold blue"
+truncation_length = 10
+truncate_to_repo = false
+read_only = " 󰌾"
+read_only_style = "pink"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = "\ue0a0 "      # nf-pl-branch
+style = "purple"
+only_attached = true   # en HEAD détaché, c'est git_commit qui affiche le hash
+format = "[$symbol$branch]($style) "
+
+[git_commit]           # HEAD détaché
+style = "purple"
+format = "[:$hash]($style) "
+
+[git_state]            # rebase, merge, cherry-pick… en cours
+style = "pink"
+format = "[|$state( $progress_current/$progress_total)]($style) "
+
+[git_status]
+format = "($ahead_behind$conflicted$staged$modified$renamed$deleted$untracked$stashed)"
+ahead      = "[↑ ${count}](blue) "
+behind     = "[↓ ${count}](blue) "
+diverged   = "[↑ ${ahead_count} ↓ ${behind_count}](blue) "
+conflicted = "[✖ ${count}](pink) "
+staged     = "[✚ ${count}](green) "
+modified   = "[● ${count}](yellow) "
+renamed    = "[» ${count}](yellow) "
+deleted    = "[✘ ${count}](pink) "
+untracked  = "[… ${count}](grey) "
+stashed    = "[≡ ${count}](purple) "
+
+[ruby]
+symbol = "\ue739 "      # nf-dev-ruby
+style = "pink"
+version_format = "${raw}"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = "\ue718 "      # nf-dev-nodejs
+style = "green"
+version_format = "${raw}"
+format = "[$symbol$version]($style) "
+
+[cmd_duration]
+min_time = 3_000
+style = "yellow"
+format = "[⏱ $duration]($style) "
+
+[status]
+disabled = false
+symbol = "✘ "
+style = "pink"
+format = "[$symbol$status]($style) "
+
+[jobs]
+symbol = "✦ "
+style = "purple"
+number_threshold = 1
+format = "[$symbol$number]($style) "
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol   = "[❯](pink)"
+
+[python]
+symbol = " "      # nf-dev-python
+style = "yellow"
+version_format = "${raw}"
+format = "[$symbol$version( \\($virtualenv\\))]($style) "
+
+[rust]
+symbol = " "      # nf-dev-rust
+style = "orange"
+version_format = "${raw}"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = " "      # nf-seti-go
+style = "blue"
+version_format = "${raw}"
+format = "[$symbol$version]($style) "

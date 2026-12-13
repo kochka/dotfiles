@@ -1,0 +1,50 @@
+# Shell, prompt and CLI tools, the same on every machine (Arch or Debian).
+# See README.md.
+#
+# What a machine gets is a choice of config environments (mise.<env>.toml):
+#   - one scope: `system` (/etc, every account, needs sudo)
+#                or `user` (your home only, no sudo);
+#   - any profiles on top: `workstation`.
+# This machine's choice is in .miserc.toml, a remote host's in its `mise_env`
+# (mise.local.toml). Both files are yours, not versioned.
+
+min_version = "2026.12.0"
+
+[tasks.plan]
+description = "Show what apply would change on this machine"
+run = "mise bootstrap plan"
+
+[tasks.apply]
+description = "Apply to this machine (environments of .miserc.toml)"
+# --yes: the repo wins over edits made on the machine.
+run = "mise bootstrap --yes"
+
+[tasks."remote:plan"]
+description = "Show what remote:apply would change on hosts: mise run remote:plan <host>"
+run = "scripts/remote --dry-run"
+
+[tasks."remote:apply"]
+description = "Apply to hosts of mise.local.toml, or to user@host: mise run remote:apply <host>"
+run = "scripts/remote --yes"
+
+[tasks.update]
+description = "Update this machine: system packages, pinned tools, its own tools"
+raw = true   # the package manager asks questions
+run = "scripts/update"
+
+[tasks."tools:outdated"]
+description = "List the pinned tools that have a newer version"
+run = "scripts/tools outdated"
+
+[tasks."tools:bump"]
+description = "Move the pinned tools to their latest versions, and lock them"
+run = ["scripts/tools upgrade --bump", { task = "tools:lock" }]
+
+[tasks."tools:lock"]
+description = "Refresh the lockfiles (checksums, URLs) of the tool lists"
+run = "scripts/tools lock --global --platform linux-x64,linux-arm64"
+
+[tasks.lint]
+description = "Check the shell scripts"
+tools = { shellcheck = "latest" }
+run = "shellcheck -x scripts/install-tools scripts/nvim-plugins scripts/remote scripts/tools scripts/update share/bashrc.sh workstation/bash.sh"
