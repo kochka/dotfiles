@@ -54,6 +54,22 @@ command -v fd >/dev/null && fd() { LS_COLORS=$_dotfiles_ls_colors command fd "$@
 export EZA_CONFIG_DIR=$DOTFILES_DIR/eza
 export STARSHIP_CONFIG=$DOTFILES_DIR/starship.toml
 
+# Remote session: the prompt then shows the hostname. `sudo -i` drops
+# SSH_CONNECTION, so an sshd among the ancestors counts too.
+_dotfiles_remote() {
+  [ -n "${SSH_CONNECTION:-}" ] && return 0
+  local pid=$PPID comm stat
+  while [ "${pid:-0}" -gt 1 ]; do
+    read -r comm 2>/dev/null <"/proc/$pid/comm" || return 1
+    case $comm in sshd*) return 0 ;; esac
+    read -r stat 2>/dev/null <"/proc/$pid/stat" || return 1
+    read -r _ pid _ <<<"${stat##*) }" # "pid (comm) state ppid …"
+  done
+  return 1
+}
+if _dotfiles_remote; then export DOTFILES_REMOTE=1; else unset DOTFILES_REMOTE; fi
+unset -f _dotfiles_remote
+
 # bat: syntax highlighting, and coloured man pages through it
 export BAT_THEME="Monokai Extended Origin"
 if command -v bat >/dev/null; then

@@ -1,7 +1,7 @@
 # Starship prompt, Monokai-og colours (same as the Zed theme). Used by every
 # account the dotfiles are applied to, root included: in red when root.
 # Module docs: https://starship.rs/config/
-#   ~/dev/cbk/meeting-engine   master ↑2 ✚1 ●3 …2 ≡1   3.4.9   22.22.0 ⏱ 12s ✘ 1
+#   seb@myserver ~/dev/cbk/meeting-engine   master ↑2 ✚1 ●3 …2 ≡1   3.4.9   22.22.0 ⏱ 12s ✘ 1
 #   ❯
 
 "$schema" = 'https://starship.rs/config-schema.json'
@@ -10,8 +10,7 @@ add_newline = true     # ligne vide entre les commandes
 palette = "monokai"
 
 format = """
-$username\
-$hostname\
+($username$hostname )\
 $directory\
 $git_branch\
 $git_commit\
@@ -37,16 +36,19 @@ purple = "#ae81ff"
 grey   = "#75715e"
 orange = "#fd971f"
 
-# Affiché seulement en root ou en SSH
+# user@host. The user shows as root or on a remote machine, the host on a
+# remote machine only: bashrc.sh sets DOTFILES_REMOTE there, which unlike
+# SSH_CONNECTION survives `sudo -i`.
 [username]
 style_user = "grey"
 style_root = "bold pink"
-format = "[$user]($style) "
+format = "[$user]($style)"
 
 [hostname]
-ssh_only = true
-style = "grey"
-format = "[@$hostname]($style) "
+ssh_only = false
+detect_env_vars = ["DOTFILES_REMOTE"]
+style = "pink"
+format = "[@](grey)[$hostname]($style)"
 
 [directory]
 style = "bold blue"
